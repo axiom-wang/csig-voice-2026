@@ -27,6 +27,11 @@ python3 -m http.server 8080
 | `assets/fonts/` | 字体资产：子集化 woff2 + `fonts.css`（@font-face、年代/角色 token、手写描边动画），方案见 `assets/fonts/README.md`，预览见 `font-preview.html` |
 | `assets/handwriting/` | 关键词手写 SVG（非字体）：`laidejima.svg`「来得及吗？」（问号尾笔接入研究主线）、`manxialai.svg`「慢下来」；中线路径 `pathLength=1`，容器加 `.hw-play` 逐笔描边 |
 
+### 加载与缓存
+
+- 画卷图片按滚动进度预取（`story.js` 的 `preload()`，首次上屏进度由 `world.js` 的 `S.assetSchedule()` 从入场时间推出），静态阅读模式只用浏览器懒加载。
+- `public/_headers`（Cloudflare Pages）：图片、字体、SVG 缓存一天，之后 30 天内先用缓存、后台更新；HTML/JS/CSS 不长缓存。替换素材要立即生效时请换文件名。
+
 ### 校准参数（写死在 `styles.css` 注释与规则中）
 
 设计坐标系 1203×1320（`--book-w/h`，即底册自然尺寸）：

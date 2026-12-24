@@ -2,6 +2,7 @@
   'use strict';
   const S=CsigStory;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const AHEAD=.28,AHEAD_MOVING=.4,BEHIND=.08; // 预取窗口，单位为全程滚动进度
   let app=null;
   const captions={
     '1':'一份未完成的方案旁，消息不断挤进来：客户想先看 Demo；新工具，试试？你用的版本又更新了。来得及吗？',
@@ -55,13 +56,21 @@
       return this;
     }
     preload(){
-      // 首幕优先；后续源图每次两张，避免一次抢占整个网络与解码队列。
-      const first=new Set(CsigData.maps.current.items.filter(i=>i.visible.includes('act1')).map(i=>S.asset(i.file)));
-      const urls=Object.values(CsigData.assets).filter(url=>!first.has(url));
-      let index=0;
-      const work=async()=>{while(index<urls.length){const img=new Image();img.decoding='async';img.src=urls[index++];await img.decode().catch(()=>{});}};
-      const run=()=>Promise.all([work(),work()]);
-      if('requestIdleCallback'in window)requestIdleCallback(run,{timeout:1200});else setTimeout(run,50);
+      // 只预取当前进度附近的源图：还没滚动时取到第三幕开头，开始滚动后放宽，快速滑动也赶得上。
+      if(this.staticMode||!this.root.dataset.ready)return;
+      this.schedule??=S.assetSchedule();this.fetched??=new Set();this.loading??=0;
+      const ahead=this.p>.01?AHEAD_MOVING:AHEAD;
+      const next=()=>{
+        const near=this.schedule.filter(a=>!this.fetched.has(a.url)&&a.p<=this.p+ahead&&a.p>=this.p-BEHIND);
+        return near.find(a=>a.p>=this.p)||near.at(-1);
+      };
+      // 每次最多两张，避免抢占整个网络与解码队列；每取完一张按最新进度重选。
+      while(this.loading<2){
+        const asset=next();if(!asset)return;
+        this.fetched.add(asset.url);this.loading++;
+        const img=new Image();img.decoding='async';img.src=asset.url;
+        img.decode().catch(()=>{}).then(()=>{this.loading--;this.preload();});
+      }
     }
     setMode(staticMode){
       this.staticMode=staticMode;cancelAnimationFrame(this.raf);this.raf=0;
@@ -111,6 +120,7 @@
       this.cam=cam;S.transformCamera(this.universe,cam,this.w,this.h);
       this.screen.render(state,this.mobile);
       this.root.dataset.phase=phase;this.root.dataset.node=this.screen.el.dataset.node;
+      this.preload();
     }
     seekNode(id,subtime){
       const n=S.nodes.find(n=>n.id===id);if(!n)return;

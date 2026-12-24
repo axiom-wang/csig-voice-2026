@@ -1,0 +1,8 @@
+# 图片与字体：一天内直接用本地缓存，之后 30 天内先用缓存、后台更新。
+# 文件名不带版本号，所以不用 immutable；要让替换立即生效，请换文件名。
+/assets/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/assets/*.woff2
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/assets/*.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000

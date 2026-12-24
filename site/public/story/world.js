@@ -170,5 +170,21 @@
     async ready(){await Promise.all([...this.el.querySelectorAll('img[src]')].map(img=>img.decode().catch(()=>{img.classList.add('asset-missing');})));}
     destroy(){this.el.remove();}
   }
+  // 每张源图首次上屏的全局进度，升序；接缝会提前渲染下一世界，按接缝起点计。
+  S.assetSchedule=()=>{
+    const first=new Map(),add=(file,p)=>{const url=S.asset(file);if(url)first.set(url,Math.min(p,first.get(url)??1));};
+    for(const theme of ['current','history']){
+      const {paper,items}=CsigData.maps[theme];
+      add(paper.file,theme==='current'?0:S.segments.s12[0]);
+      for(const it of items){
+        if(it.type!=='img')continue;
+        const t=revealAt(it,theme)[0];
+        add(it.file,theme==='history'?(t<=0?S.segments.s12[0]:S.globalFor('history',t))
+          :t<.19?Math.max(0,S.globalFor('opening',t)):t<.27?S.segments.s34[0]:S.globalFor('present',t));
+      }
+    }
+    for(const f of ['36-archival-paper-edge','37-print-paper-edge','38-aging-overlay'])add('output/imagegen/素材/'+f+'.png',S.segments.s12[0]);
+    return [...first].map(([url,p])=>({url,p})).sort((a,b)=>a.p-b.p);
+  };
   S.World=World;
 })();
