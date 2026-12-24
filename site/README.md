@@ -16,12 +16,12 @@ python3 -m http.server 8080
 
 | 文件 | 用途 |
 |---|---|
-| `assets/background.png` | 全屏不透明背景（`.bg`，object-fit cover，允许裁切边缘碎纸） |
-| `assets/archive-base.png` | 档案底册（内页），校准后常驻，打开时显露 |
-| `assets/archive-cover-v2.png` | 独立封皮（2026-09-11 换图：AI 研究线索图案 + 「AI 的加速度」题字已生成在封皮上），覆盖底册，围绕左侧装订边转开 |
-| `assets/archive-cover-v1.png` | 旧版封皮备份（无字，可随时切回） |
-| `assets/archive-idle.png` | 完整档案图：仅作视觉对照，未直接上屏；素材加载失败时以 HTML 文案降级 |
-| `assets/entry-paper.png` | 入口纸片按钮背景，文字「翻开看看」为 HTML |
+| `assets/background.webp` | 全屏不透明背景（`.bg`，object-fit cover，允许裁切边缘碎纸） |
+| `assets/archive-base.webp` | 档案底册（内页），校准后常驻，打开时显露 |
+| `assets/archive-cover-v2.webp` | 独立封皮（2026-09-11 换图：AI 研究线索图案 + 「AI 的加速度」题字已生成在封皮上），覆盖底册，围绕左侧装订边转开 |
+| `assets/archive-cover-v1.webp` | 旧版封皮备份（无字，可随时切回） |
+| `assets/archive-idle.webp` | 完整档案图：仅作视觉对照，未直接上屏；素材加载失败时以 HTML 文案降级 |
+| `assets/entry-paper.webp` | 入口纸片按钮背景，文字「翻开看看」为 HTML |
 | `assets/research-line.svg` | 延伸研究线：已**内联**进 `index.html`（便于描线动画），位于档案后方 |
 | `assets/seam-glow.svg` | 纸缝暖光，叠在右下角卷角处，呼吸强度 opacity ≤ .4 |
 | `assets/fonts/` | 字体资产：子集化 woff2 + `fonts.css`（@font-face、年代/角色 token、手写描边动画），方案见 `assets/fonts/README.md`，预览见 `font-preview.html` |
@@ -42,8 +42,8 @@ python3 -m http.server 8080
 
 ## 封面文案与顶栏
 
-- 封面题字「AI 的加速度」：已生成在封皮图内（带字版，字体为古典衬线混排，无缺字错字）；HTML 中保留 `<h1 class="sr-only">` 供屏幕阅读器。若后续改回无字封皮（`archive-cover-v1.png`），可恢复 HTML 题字（git 历史中的 `.coverTitle` 实现）。封面不放其他文案，入口仅「翻开看看」。
-- 顶栏：左侧品牌标签图 `assets/brand-logo.png`（档案标签造型「CSIG 正发声」，高 65px / 手机 44px，alt 文本保留），右侧「预约直播」`assets/btn-live.png`、「现场报名」`assets/btn-onsite.png` 两个标签图按钮（同一批生成的标签视觉，从 `top-buttons-src.png` 裁切，文字已烘焙、alt 保留语义；`<a target="_blank" rel="noopener">` 接入乐享真实链接，新窗口打开不中断封面体验，hover 微抬 + 暖光，focus-visible 暖色描边）。
+- 封面题字「AI 的加速度」：已生成在封皮图内（带字版，字体为古典衬线混排，无缺字错字）；HTML 中保留 `<h1 class="sr-only">` 供屏幕阅读器。若后续改回无字封皮（`archive-cover-v1.webp`），可恢复 HTML 题字（git 历史中的 `.coverTitle` 实现）。封面不放其他文案，入口仅「翻开看看」。
+- 顶栏：左侧品牌标签图 `assets/brand-logo.webp`（档案标签造型「CSIG 正发声」，高 65px / 手机 44px，alt 文本保留），右侧「预约直播」`assets/btn-live.webp`、「现场报名」`assets/btn-onsite.webp` 两个标签图按钮（同一批生成的标签视觉，从 `top-buttons-src.png` 裁切，文字已烘焙、alt 保留语义；`<a target="_blank" rel="noopener">` 接入乐享真实链接，新窗口打开不中断封面体验，hover 微抬 + 暖光，focus-visible 暖色描边）。
 
 ## 画卷接入位置（待接入）
 

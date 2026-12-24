@@ -1,8 +1,8 @@
 /* ============================================================
    CSIG 正发声 · AI 的加速度 —— 封面首页
    分层校准结论（见 manifest.json 与 calibrate.py / calib-v2-left.png）：
-   - 底册 archive-base.png     1192×1320，内容 bbox [0,20,1192,1306]
-   - 封皮 archive-cover-v2.png  992×1080，内容 bbox [54,0,967,1080]
+   - 底册 archive-base.webp     1192×1320，内容 bbox [0,20,1192,1306]
+   - 封皮 archive-cover-v2.webp  992×1080，内容 bbox [54,0,967,1080]
      （2026-09-11 换图：AI 研究线索图案 + 「AI 的加速度」题字已生成在封皮上）
    - 同一容器（1203×1320）内：底册 left:0 top:0；
      封皮按内容高度对齐（scale 1.1907）后内容左上角对齐 → left:-64px top:20px，

@@ -44,10 +44,10 @@
 
   /* ---------- 素材预载与降级 ---------- */
   const ASSETS = {
-    base: 'assets/archive-base.png',
-    cover: 'assets/archive-cover-v2.png',
-    entry: 'assets/entry-paper.png',
-    bg: 'assets/background.png',
+    base: 'assets/archive-base.webp',
+    cover: 'assets/archive-cover-v2.webp',
+    entry: 'assets/entry-paper.webp',
+    bg: 'assets/background.webp',
   };
 
   function preload(src) {

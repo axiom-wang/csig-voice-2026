@@ -4,7 +4,7 @@
 #storyRoot:has(.story-experience) { transition:none; }
 .story-experience { --ink:#343940; --tech:#566d7d; --edit:#934b43; --story-paper:#eef0ef; position:relative; font-family:var(--font-sans); }
 .story-runway { height:22000px; position:relative; }
-.story-stage { position:sticky; top:0; width:100%; height:100svh; overflow:hidden; isolation:isolate; background:#eeefed url('../assets/story/35-cool-paper-background-seamless.png') repeat; background-size:768px; }
+.story-stage { position:sticky; top:0; width:100%; height:100svh; overflow:hidden; isolation:isolate; background:#eeefed url('../assets/story/35-cool-paper-background-seamless.webp') repeat; background-size:768px; }
 .story-universe { position:absolute; inset:0 auto auto 0; transform-origin:0 0; width:0; height:0; will-change:transform; }
 .story-world { position:absolute; top:0; left:0; width:3600px; height:800px; transform-origin:0 0; }
 .theme-current { --ink:#343940; --tech:#566d7d; --edit:#934b43; --story-paper:#eef0ef; }
